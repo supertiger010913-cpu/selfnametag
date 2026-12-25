@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip selfnametag-1.21.11.zip
+           - run: unzip "selfnametag-1.21.11 (2).zip"
+    
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
