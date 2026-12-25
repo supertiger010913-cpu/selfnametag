@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip "selfnametag-1.21.11 (2).zip"
+      - run: for f in armor*.zip; do unzip -o "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +14,9 @@ jobs:
         with:
           gradle-version: '9.2.1'
       - run: gradle build
-        working-directory: selfnametag
+        working-directory: armorindicator
       - uses: actions/upload-artifact@v4
         with:
-          name: mod
-          path: selfnametag/build/libs/*.jar
+          name: armor-mod
+          path: armorindicator/build/libs/*.jar
+          
